@@ -1,0 +1,19 @@
+# Optional uncommitted settings. Copy to 99-local.sh (gitignored).
+# For committed per-machine settings use machines/<hostname>.sh instead.
+
+baz_echo "Loading machine specific settings"
+
+#════════════════════════════  SSH Agent and Keys - Begin  ════════════════════════════
+
+# baz_ssh_agent ~/.ssh/bazGithub
+
+#════════════════════════════  Work Laptop  ════════════════════════════
+
+# I've put terraform in C:\Users\bazzazp\AppData\Local\Microsoft\WindowsApps
+# because that was already part of the PATH
+# alias tf="/c/Users/bazzazp/proj/terraform.exe"
+# alias tf="terraform"
+
+#════════════════════════════  Navigate  ════════════════════════════
+
+# cd $proj  # Terminal instances inside VSCode will also navigate which breaks your debugging

@@ -1,18 +1,9 @@
-# Machine-specific settings. Copy to 99-local.sh (gitignored).
-# Loads last, so it overrides anything above it.
-
-baz_echo "Loading machine specific settings"
+# Settings for the machine named LDN-5CG4450GCN (work laptop).
+# Loaded by bashrc.sh after bashrc.d/, when hostname matches the file name.
 
 #════════════════════════════  SSH Agent and Keys - Begin  ════════════════════════════
 
-# Check if ssh-agent is running by checking SSH_AUTH_SOCK environment variable
-# if [ -z "$SSH_AUTH_SOCK" ] || ! ssh-add -l >/dev/null 2>&1; then
-#     eval $(ssh-agent -s) >/dev/null 2>&1
-#     baz_echo "Started SSH agent."
-# fi
-# 
-# ssh-add ~/.ssh/bazGithub >/dev/null 2>&1
-# baz_echo "Added an SSH key."
+baz_ssh_agent ~/.ssh/bazGithub
 
 #════════════════════════════  Work Laptop  ════════════════════════════
 
@@ -24,3 +15,6 @@ baz_echo "Loading machine specific settings"
 #════════════════════════════  Navigate  ════════════════════════════
 
 # cd $proj  # Terminal instances inside VSCode will also navigate which breaks your debugging
+
+baz_echo "Adding claude pairwork scripts to PATH"
+path_append "$HOME/projbaz/workplace/claude-wd/coding"
