@@ -1,5 +1,5 @@
 # Appends a line to ~/.bashrc for the current user making
-# interactive bash instances source the bashrc.sh file from here
+# bash instances source the bashrc.sh file from here
 
 set -eu
 

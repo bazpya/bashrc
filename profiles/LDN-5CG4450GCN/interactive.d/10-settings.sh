@@ -1,5 +1,4 @@
-# Settings for the machine named LDN-5CG4450GCN (work laptop).
-# Loaded by bashrc.sh after bashrc.d/, when hostname matches the file name.
+# Interactive-only settings for the machine named LDN-5CG4450GCN (work laptop).
 
 #════════════════════════════  SSH Agent and Keys - Begin  ════════════════════════════
 
@@ -15,6 +14,3 @@ baz_ssh_agent ~/.ssh/bazGithub
 #════════════════════════════  Navigate  ════════════════════════════
 
 # cd $proj  # Terminal instances inside VSCode will also navigate which breaks your debugging
-
-baz_echo "Adding claude pairwork scripts to PATH"
-path_append "$HOME/projbaz/workplace/claude-wd/coding"
