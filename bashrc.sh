@@ -1,8 +1,9 @@
 # Entry point to load bash customisation scripts.
 #
-# Scripts live in profiles: profiles/00-common, then profiles/<hostname>.
-# Each profile has two stages:
-#   env.d/          all shells, must print nothing
+# Scripts live in layers, loaded in this order:
+#   layers/00-common, layers/10-os-<windows|linux>, layers/<hostname>
+# Each layer has two stages:
+#   anyshell.d/     all shells, must print nothing
 #   interactive.d/  interactive shells only
 
 #════════════════════════════  Primary Defs - Begin  ════════════════════════════
@@ -23,16 +24,31 @@ baz_echo() {
   fi
 }
 
+baz_warn() {
+  if [ -t 1 ]; then
+    printf '\033[33m%s\033[0m\n' "$*"
+  else
+    printf '%s\n' "$*"
+  fi
+}
+
 #════════════════════════════  Primary Defs - End  ════════════════════════════
 
 __this_dir="$(script_dir)"
 __bazrc_host="$(hostname)"
-__bazrc_profiles="00-common $__bazrc_host"
+__bazrc_host="${__bazrc_host%%.*}"   # short name, without any domain
+__bazrc_uname="$(uname -s)"
+case "$__bazrc_uname" in
+    MINGW*|MSYS*|CYGWIN*) __bazrc_os=windows ;;
+    Linux)                __bazrc_os=linux ;;
+    *)                    __bazrc_os=other ;;
+esac
+__bazrc_layers="00-common 10-os-$__bazrc_os $__bazrc_host"
 
 #════════════════════════════  Stage 1: All Shells - Begin  ════════════════════════════
 
-for __bazrc_p in $__bazrc_profiles; do
-    for __bazrc_f in "$__this_dir/profiles/$__bazrc_p/env.d"/*.sh; do
+for __bazrc_l in $__bazrc_layers; do
+    for __bazrc_f in "$__this_dir/layers/$__bazrc_l/anyshell.d"/*.sh; do
         [ -r "$__bazrc_f" ] && . "$__bazrc_f"
     done
 done
@@ -42,17 +58,23 @@ done
 #════════════════════════════  Stage 2: Interactive Only - Begin  ════════════════════════════
 
 case $- in *i*)
-    baz_echo "Running Mod scripts from:"
+    baz_echo "Running Mod layers from:"
     baz_echo "$__this_dir"
 
-    if [ -d "$__this_dir/profiles/$__bazrc_host" ]; then
-        baz_echo "Machine profile: $__bazrc_host"
+    if [ -d "$__this_dir/layers/$__bazrc_host" ]; then
+        baz_echo "Machine layer: $__bazrc_host"
     else
-        baz_echo "No machine profile found for: $__bazrc_host"
+        baz_warn "Machine layer: Not Found ($__bazrc_host)"
     fi
 
-    for __bazrc_p in $__bazrc_profiles; do
-        for __bazrc_f in "$__this_dir/profiles/$__bazrc_p/interactive.d"/*.sh; do
+    if [ -d "$__this_dir/layers/10-os-$__bazrc_os" ]; then
+        baz_echo "OS layer: $__bazrc_os"
+    else
+        baz_warn "OS layer: Not Found ($__bazrc_uname)"
+    fi
+
+    for __bazrc_l in $__bazrc_layers; do
+        for __bazrc_f in "$__this_dir/layers/$__bazrc_l/interactive.d"/*.sh; do
             [ -r "$__bazrc_f" ] && . "$__bazrc_f"
         done
     done
@@ -61,4 +83,4 @@ esac
 
 #════════════════════════════  Stage 2: Interactive Only - End  ════════════════════════════
 
-unset __this_dir __bazrc_host __bazrc_profiles __bazrc_p __bazrc_f
+unset __this_dir __bazrc_host __bazrc_uname __bazrc_os __bazrc_layers __bazrc_l __bazrc_f
